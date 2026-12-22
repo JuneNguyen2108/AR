@@ -12,11 +12,18 @@ src/
   vision/
     types.ts         The Vision interface everything else depends on
     camera-vision.ts Real camera and models
-    sim-vision.ts    Fake players for /?sim
+    sim-vision.ts    Fake players for /?sim (poses in sim-poses.ts)
     face-metrics.ts  Landmarks to head turn and tilt; camera to screen mapping
     enrolment.ts     The seven registration poses
     identity.ts      Face matching
     player-tracker.ts Follows each player between matches
+  game/
+    moves.ts         Body positions to signals, and signals to moves
+    targets.ts       Training robots: spawning, movement, damage
+    stage.ts         Heroes, gear placement, powers and drawing (three.js)
+    effects.ts       Beams, glows and sparks
+    smooth.ts        Steadies tracked points
+    robots.ts, gear/ 3D models, all built in code
   screens/           One file per screen
   ui/                Styles, card art, original symbols, small DOM helpers
 scripts/             Model setup, test launcher
@@ -46,15 +53,14 @@ user-cards/          Your own pictures (ignored by git)
 3. Add research in `docs/characters/`.
 4. Update the count in `tests/game.test.ts`, then run `npm test`.
 
-## Planned for the powers phase
+To make the hero playable, also add:
 
-```
-src/game/
-  loop.ts        Fixed-step update, separate from drawing
-  enemies.ts     Enemy types, lanes, waves
-  powers/        One file per hero: gestures in, effects out
-  gear/          Attachments drawn at head, hand, forearm and shoulder anchors
-  render.ts      three.js scene above the camera image
-```
+1. Its three moves in `src/game/moves.ts`, with tests in `tests/powers.test.ts`.
+2. Its gear in `src/game/gear/`, and its powers in `Stage.fire()`.
+3. Its simulator poses in `SIM_POSES` in `src/screens/arena.ts`.
 
-Tracking currently runs on the main thread. If hands and body tracking push frame time too high, move `CameraVision` into a Web Worker; the `Vision` interface is the seam for that.
+## The arena
+
+One transparent canvas covers both panels, drawn in three layers: robots (clipped to the battlefield), gear (clipped to the camera picture) and effects (not clipped, so beams can cross).
+
+Face and body models take turns between screen refreshes, and each body turn reads either one body or one hand. If this is still too slow on another computer, move `CameraVision` into a Web Worker; the `Vision` interface is the seam for that.

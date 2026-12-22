@@ -10,6 +10,7 @@ Research for each hero: what they look like, what they do, and how we turn that 
 | [DC](dc.md) | Batman, Superman, Wonder Woman |
 | [Anime](anime.md) | Naruto, Son Goku |
 | [Enemies](enemies.md) | Ground, air and boss enemies |
+| [Power sheets](power-sheets/README.md) | Build-ready moves, numbers and gear for the next heroes |
 
 ## How to read an entry
 

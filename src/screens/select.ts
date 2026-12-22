@@ -1,11 +1,15 @@
 import type { Context } from '../core/session';
 import { CATEGORIES, CHARACTERS, type CategoryId, type Character } from '../data/characters';
+import { isPlayable } from '../game/moves';
 import { cardArt } from '../ui/card-art';
 import { h } from '../ui/dom';
 
-export function select({ go, session }: Context) {
+export function select({ go, session, vision }: Context) {
+  // Loads during this still screen, so the arena starts sooner. The arena reports any failure.
+  void vision.loadBody().catch(() => {});
   const { players } = session;
-  players.forEach((p) => { p.characterId = null; });
+  players.forEach((p) => { p.characterId = null; p.versionId = undefined; });
+  let version: string | undefined;
   let turn = 0, filter: CategoryId | 'all' = 'all', focus: Character = CHARACTERS[0]!;
 
   const heading = h('h1', { tabindex: '-1' });
@@ -17,16 +21,19 @@ export function select({ go, session }: Context) {
   const card = (c: Character) => {
     const owner = ownerOf(c.id);
     return h('button', {
-      class: `card${c === focus ? ' focus' : ''}`, 'data-id': c.id, 'aria-pressed': String(c === focus),
-      onclick: () => { focus = c; render(c.id); },
+      class: `card${c === focus ? ' focus' : ''}${isPlayable(c.id) ? '' : ' later'}`, 'data-id': c.id, 'aria-pressed': String(c === focus),
+      onclick: () => { focus = c; version = undefined; render(c.id); },
     }, cardArt(c), h('span', { class: 'card-name' }, c.name),
+      !isPlayable(c.id) && h('span', { class: 'badge soon' }, 'Later'),
       owner >= 0 && h('span', { class: `badge p${owner + 1}` }, `P${owner + 1}`));
   };
 
   function lock() {
     players[turn]!.characterId = focus.id;
+    players[turn]!.versionId = version ?? focus.versions?.find((v) => v.ready)?.id;
+    version = undefined;
     if (++turn === players.length) return go('ready');
-    focus = CHARACTERS.find((c) => ownerOf(c.id) < 0)!;
+    focus = CHARACTERS.find((c) => ownerOf(c.id) < 0 && isPlayable(c.id)) ?? focus;
     render();
   }
 
@@ -51,15 +58,23 @@ export function select({ go, session }: Context) {
       }));
     library.scrollTop = scroll;
     const taken = ownerOf(focus.id) >= 0;
-    detail.replaceChildren(
+    const chosen = focus.versions?.find((v) => (version ? v.id === version : v.ready));
+    const versions = focus.versions && h('div', { class: 'versions', role: 'group', 'aria-label': 'Suit' }, ...focus.versions.map((v) =>
+      h('button', { 'aria-pressed': String(v === chosen), 'data-version': v.id, onclick: () => { version = v.id; render(); } },
+        cardArt(focus, v.id), h('b', {}, v.name), h('span', {}, v.ready ? v.from : 'Later'))));
+    const blocked = taken ? 'Already taken' : !isPlayable(focus.id) ? 'Not built yet' : chosen && !chosen.ready ? 'Suit not built yet' : null;
+    detail.replaceChildren(...[
       h('div', { class: 'detail-top' }, cardArt(focus),
         h('div', {}, h('h2', {}, focus.name), h('p', {}, `${CATEGORIES[focus.category].name}, ${focus.role}`))),
+      versions,
+      chosen && h('p', { class: 'strength' }, h('b', {}, `${chosen.name}: `), chosen.strength),
       h('dl', { class: 'powers' }, ...focus.powers.flatMap((p) =>
         [h('dt', {}, p.name), h('dd', {}, `${p.move}. `, h('span', {}, p.effect))])),
       h('p', { class: 'gear' }, h('b', {}, 'You will wear: '), focus.gear.join(', ')),
       h('div', { class: 'actions' },
         h('button', { onclick: undo }, 'Back'),
-        h('button', { class: 'primary', disabled: taken, onclick: lock }, taken ? 'Already taken' : `Lock in ${focus.name}`)));
+        h('button', { class: 'primary', disabled: !!blocked, onclick: lock }, blocked ?? `Lock in ${focus.name}`)),
+    ].filter((n) => !!n));
     if (refocus) library.querySelector<HTMLElement>(`[data-id="${refocus}"]`)?.focus({ preventScroll: true });
   }
 

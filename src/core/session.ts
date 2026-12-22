@@ -1,6 +1,6 @@
 import type { Embedding, Vision } from '../vision/types';
 
-export interface Player { faceprints: Embedding[]; characterId: string | null }
+export interface Player { faceprints: Embedding[]; characterId: string | null; versionId?: string }
 
 /** Lives in memory only. Closing the tab forgets every face. */
 export interface Session { cameraId?: string; players: Player[] }

@@ -24,6 +24,7 @@
 | Ground slam | Fist from above the head to below the chest | Shockwave ring |
 
 **Difficulty:** 2. Fast swings blur, so use the wrist from Pose and not the fingers.
+**Sources:** [Marvel: Captain America](https://www.marvel.com/characters/captain-america-steve-rogers/in-comics), [Wikipedia: Vibranium](https://en.wikipedia.org/wiki/Vibranium)
 
 ## Hawkeye
 **Known for:** archery with near-perfect aim and special arrows.
@@ -36,19 +37,21 @@
 | Split arrow | Same pose, shoulders tilted over 25° | Three arrows |
 
 **Difficulty:** 2. Detect the release by the hand moving away from the cheek if fingers are unclear.
+**Sources:** [Marvel: Hawkeye](https://www.marvel.com/characters/hawkeye-clint-barton/in-comics), [Wikipedia: Hawkeye](https://en.wikipedia.org/wiki/Hawkeye_(Clint_Barton))
 
 ## Doctor Strange
 **Known for:** spells cast with precise hand movement. The films used finger-tutting choreography by Julian "JayFunk" Daniels, and light mandalas serve as shields and weapons. He also opens portals.
-**AR gear:** high-collar cloak (shoulders), spell rings (both palms), amulet (chest).
+**AR gear:** living scarf (shoulders), woven light discs (both palms), hourglass bead (chest). Details, risks and more skills are in the [power sheet](power-sheets/doctor-strange.md).
 
 | Move | Camera looks for | Effect |
 |---|---|---|
-| Mandala shield | Both palms open, facing the camera | Two spell rings |
-| Portal | One hand draws a full circle within 2 s | Portal |
-| Energy whip | Closed hand flicks sideways | Glowing rope |
+| Shield | Both hands fully open, fingers spread | Two light discs that block |
+| Portal | One hand open, the other points index and middle fingers up and draws a circle | Sends enemies back to the start |
+| Energy whip | Two fists touch, then separate | Whip between the fists; swing it at close enemies |
+| Rewind | A strict hand sign, with no shortcut | Enemies go back 5 s in time |
 
-**Difficulty:** 2. Detect the circle from the total angle travelled around its centre.
-**Sources:** [Gizmodo: the man behind the spellcasting](https://gizmodo.com/meet-the-man-behind-doctor-stranges-spellcasting-1788581070), [Syfy: the hand movements](https://syfy.com/syfy-wire/doctor-strange-multiverse-of-madness-magical-hand-movements-explained)
+**Difficulty:** 3. Touching hands and the two-finger shape are hard to read. Detect the circle from the total angle travelled around its centre. No source we found gives the film's time sign finger by finger.
+**Sources:** [Gizmodo: the man behind the spellcasting](https://gizmodo.com/meet-the-man-behind-doctor-stranges-spellcasting-1788581070), [Syfy: the hand movements](https://syfy.com/syfy-wire/doctor-strange-multiverse-of-madness-magical-hand-movements-explained), [Sci-fi Interfaces: the film's gestures](https://scifiinterfaces.com/tag/eye-of-agamotto/)
 
 ## Scarlet Witch
 **Known for:** red chaos magic. Comics began with "hexes" that change probability; the films show energy blasts, telekinesis, mind effects and reality warping.
@@ -64,7 +67,7 @@
 **Sources:** [GamesRadar: history of her powers](https://www.gamesradar.com/au/wandavision-the-comic-book-history-of-wandas-hex-powers), [Marvel profile](https://marvel.com/characters/scarlet-witch-wanda-maximoff/in-comics/profile)
 
 ## Thor
-**Known for:** a hammer that returns when called, lightning, great strength.
+**Known for:** a hammer that returns when thrown or called, lightning, great strength. In the films he learns that the lightning is his own power, not the hammer's.
 **AR gear:** winged helmet (head), hammer (palm), cape (shoulders).
 
 | Move | Camera looks for | Effect |
@@ -73,7 +76,8 @@
 | Call lightning | Fist straight above the head, 0.6 s | Lightning that chains |
 | Thunder clap | Both hands meet quickly | Shockwave, stun |
 
-**Difficulty:** 1. Large movements that Pose sees well.
+**Difficulty:** 2. Large movements that Pose sees well, but the throw has two steps. See the [power sheet](power-sheets/thor.md).
+**Sources:** [Marvel: Mjolnir](https://www.marvel.com/items/mjolnir), [Marvel: Thor on screen](https://www.marvel.com/characters/thor-thor-odinson/on-screen), [Wikipedia: Thor](https://en.m.wikipedia.org/wiki/Thor_(Marvel_Comics))
 
 ## War Machine
 **Known for:** a heavier armor with more weapons than Iron Man's but less speed, including a shoulder-mounted minigun and missiles.

@@ -3,26 +3,30 @@ import { Enrolment, STEPS, satisfies } from '../src/vision/enrolment';
 import { coverMap, faceFromLandmarks } from '../src/vision/face-metrics';
 import { identify } from '../src/vision/identity';
 import { PlayerTracker } from '../src/vision/player-tracker';
+import { faceAt } from '../src/vision/sim-poses';
 import type { FaceObs } from '../src/vision/types';
 
-const face = (o: Partial<{ x: number; h: number; yaw: number; pitch: number }> = {}): FaceObs => {
-  const h = o.h ?? 0.3, w = h * 0.5;
-  return { box: { x: (o.x ?? 0.5) - w / 2, y: 0.3, w, h }, yaw: o.yaw ?? 0, pitch: o.pitch ?? 0.52 };
-};
+const face = (o: Partial<{ x: number; h: number; yaw: number; pitch: number }> = {}) =>
+  faceAt(o.x ?? 0.5, 0.4, o.h ?? 0.3, o.yaw, o.pitch);
 
 describe('faceFromLandmarks', () => {
   const mesh = (noseX: number, noseY: number) => {
-    const p = Array.from({ length: 478 }, () => ({ x: 0.5, y: 0.5 }));
-    p[1] = { x: noseX, y: noseY }; p[10] = { x: 0.5, y: 0.3 }; p[152] = { x: 0.5, y: 0.7 };
-    p[234] = { x: 0.4, y: 0.5 }; p[454] = { x: 0.6, y: 0.5 };
+    const p = Array.from({ length: 478 }, () => ({ x: 0.5, y: 0.5, z: 0 }));
+    p[1] = { x: noseX, y: noseY, z: 0 }; p[10] = { x: 0.5, y: 0.3, z: 0 }; p[152] = { x: 0.5, y: 0.7, z: 0 };
+    p[234] = { x: 0.4, y: 0.5, z: 0 }; p[454] = { x: 0.6, y: 0.5, z: 0 };
     return p;
   };
   it('reads head turns and tilts from the nose', () => {
-    expect(faceFromLandmarks(mesh(0.5, 0.5))!.yaw).toBeCloseTo(0);
-    expect(faceFromLandmarks(mesh(0.55, 0.5))!.yaw).toBeCloseTo(0.5);
-    expect(faceFromLandmarks(mesh(0.5, 0.42))!.pitch).toBeCloseTo(0.3);
+    expect(faceFromLandmarks(mesh(0.5, 0.5), 1)!.yaw).toBeCloseTo(0);
+    expect(faceFromLandmarks(mesh(0.55, 0.5), 1)!.yaw).toBeCloseTo(0.5);
+    expect(faceFromLandmarks(mesh(0.5, 0.42), 1)!.pitch).toBeCloseTo(0.3);
   });
-  it('rejects an incomplete mesh', () => expect(faceFromLandmarks([])).toBeNull());
+  it('gives upright head axes for a level face', () => {
+    const f = faceFromLandmarks(mesh(0.5, 0.5), 1)!;
+    expect(f.right).toEqual([1, 0, 0]);
+    expect(f.up[1]).toBeCloseTo(-1);
+  });
+  it('rejects an incomplete mesh', () => expect(faceFromLandmarks([], 1)).toBeNull());
 });
 
 describe('coverMap', () => {

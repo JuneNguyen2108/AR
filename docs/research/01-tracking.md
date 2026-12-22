@@ -35,7 +35,15 @@ With this, both faces were found and correctly identified at size 0.10 to 0.11, 
 
 **Expect the same problem with hands.** In phase 2, crop around each wrist (from Pose) before running the hand model.
 
+## Findings: body and hands
+
+- The body model invents wrists that are outside the picture, so joints outside the frame are ignored.
+- A fist is recognised down to a 50-pixel crop (score 0.90). An open palm is weak on small crops (0.61, or missed), so four straight fingers also count as open.
+- Not tested yet: Iron Man's poses with a real person.
+
 ## Speed
+
+In the arena, with one player on recorded video (RTX 3070 laptop, automated Chrome): about 50 frames per second for Cyclops and 35 for Iron Man, who also needs hand reading. Each model takes roughly 15 to 35 ms.
 
 On the development PC, in an automated Chrome window with two faces tracked, the registration screen ran at about 36 frames per second. The first run of each model takes several seconds, so the camera screen warms them up.
 

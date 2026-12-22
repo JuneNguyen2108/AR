@@ -2,8 +2,8 @@
 
 A local webcam game for one or two players. Stand back from the screen, pick a hero, and use real gestures to stop enemies coming at you. Personal project, not for sale.
 
-**Now (phase 1):** menus, camera choice, face registration, hero select, stand-back check and a tracking test.
-**Next:** AR gear, gesture powers, enemies. See the [roadmap](docs/03-roadmap.md).
+**Now:** a training range with two playable heroes, Iron Man (first suit) and Cyclops. The battlefield is on the left, and your live camera with your AR gear is on the right.
+**Next:** waves, health, more suits and heroes. See the [roadmap](docs/03-roadmap.md).
 
 ## Run it
 
@@ -16,6 +16,14 @@ npm run dev     # open the address it prints
 ```
 
 After setup the game works without internet. Open `/?sim` to walk through everything with fake players and no camera.
+
+## Keys in the training range
+
+| Key | What it does |
+|---|---|
+| D | Shows what the camera reads: face box, arms, hand shape and detected pose |
+| 1, 2, 3 | Only in `/?sim`: hold to make player 1 do each move |
+| 7, 8, 9 | Only in `/?sim`: the same for player 2 |
 
 | Command | What it does |
 |---|---|

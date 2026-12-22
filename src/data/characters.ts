@@ -23,16 +23,25 @@ export interface Character {
   /** AR equipment to attach, designed in the powers phase. */
   gear: string[];
   powers: [Power, Power, Power];
+  /** Alternative suits. The first ready one is used by default. */
+  versions?: Version[];
 }
+
+export interface Version { id: string; name: string; from: string; strength: string; ready: boolean }
 
 const p = (name: string, move: string, effect: string): Power => ({ name, move, effect });
 
 /** The one source for the roster. Research behind each entry: docs/characters/. */
 export const CHARACTERS: Character[] = [
   { id: 'iron-man', name: 'Iron Man', category: 'avengers', role: 'Blaster', gear: ['Helmet', 'Palm emitters', 'Chest light'], powers: [
-    p('Palm blast', 'Push an open palm at the screen', 'Fast single-target shot'),
-    p('Chest beam', 'Both fists back, chest forward', 'Charged beam down one lane'),
-    p('Micro missiles', 'Raise one forearm, fist closed', 'Locks on to several flyers')] },
+    p('Palm blast', 'Raise an open palm to the screen', 'Fast single-target shot'),
+    p('Chest beam', 'Hold both fists at your ribs, elbows out', 'Charged beam down one lane'),
+    p('Micro missiles', 'Raise one forearm, fist closed', 'Homes in on up to six enemies')],
+    versions: [
+      { id: 'mark-3', name: 'Mark III', from: 'Iron Man', strength: 'All-rounder: fast shots, beam and missiles', ready: true },
+      { id: 'hulkbuster', name: 'Hulkbuster', from: 'Age of Ultron', strength: 'Slow and huge: heavy punches', ready: false },
+      { id: 'nano', name: 'Nano suit', from: 'Endgame', strength: 'Changes shape: builds weapons from the suit', ready: false },
+    ] },
   { id: 'captain-america', name: 'Captain America', category: 'avengers', role: 'Defender', gear: ['Helmet', 'Forearm shield'], powers: [
     p('Shield throw', 'Swing your forearm across your body', 'Bounces between enemies'),
     p('Block', 'Hold your forearm in front of your chest', 'Stops incoming attacks'),
@@ -42,9 +51,9 @@ export const CHARACTERS: Character[] = [
     p('Explosive arrow', 'Hold the draw for a full charge', 'Blast on impact'),
     p('Split arrow', 'Tilt the bow sideways and release', 'Spreads across all lanes')] },
   { id: 'doctor-strange', name: 'Doctor Strange', category: 'avengers', role: 'Controller', gear: ['High-collar cloak', 'Hand mandalas', 'Amulet'], powers: [
-    p('Mandala shield', 'Hold both open palms up', 'Wards that block and burn'),
-    p('Portal', 'Draw a circle in the air with one hand', 'Sends enemies back to the start'),
-    p('Energy whip', 'Flick a closed hand sideways', 'Pulls flyers to the ground')] },
+    p('Mandala shield', 'Open both hands fully, all ten fingers', 'Wards that block and burn'),
+    p('Portal', 'One palm open, circle two fingers of the other hand', 'Sends enemies back to the start'),
+    p('Energy whip', 'Touch your fists together, then pull them apart', 'A whip between your fists for close enemies')] },
   { id: 'scarlet-witch', name: 'Scarlet Witch', category: 'avengers', role: 'Controller', gear: ['Pointed headpiece', 'Hand energy'], powers: [
     p('Hex bolt', 'Curl your fingers, then push out', 'Energy shot that curses'),
     p('Lift', 'Raise both hands, palms up', 'Lifts enemies off the ground'),
@@ -80,9 +89,9 @@ export const CHARACTERS: Character[] = [
     p('Field crush', 'Bring your palms together slowly', 'Squeezes trapped enemies')] },
 
   { id: 'cyclops', name: 'Cyclops', category: 'xmen', role: 'Blaster', gear: ['Single-lens visor'], powers: [
-    p('Eye beam', 'Two fingers to your temple', 'Beam follows your head'),
+    p('Eye beam', 'Fingers to one temple, turn your head to aim', 'Beam follows your head'),
     p('Wide beam', 'Both hands to your temples', 'Lower damage across all lanes'),
-    p('Ricochet', 'Two fingers to temple, then nod', 'Beam bounces off surfaces')] },
+    p('Ricochet', 'Fingers to one temple, then nod', 'Beam bounces between enemies')] },
   { id: 'magneto', name: 'Magneto', category: 'xmen', role: 'Controller', gear: ['Open-face helmet', 'Cape'], powers: [
     p('Metal storm', 'Sweep an open hand across the screen', 'Throws scrap at a lane'),
     p('Crush', 'Reach out and close your fist', 'Big damage to robots'),

@@ -2,7 +2,7 @@
 
 ## Idea
 
-Tower defense where **you are the tower**. The camera shows you on screen with your hero's gear. Enemies walk, run and fly toward the screen. You stop them with physical gestures.
+Tower defense where **you are the tower**. One panel shows you with your hero's gear. In the other, enemies walk, run and fly toward you. You stop them with physical gestures.
 
 One or two players, same room, same camera. In two-player mode you share one health bar and win or lose together.
 
@@ -15,14 +15,14 @@ One or two players, same room, same camera. In two-player mode you share one hea
 5. **Stand back:** each player puts their face in their outline. The game checks it is the right person, then counts down 3-2-1.
 6. **Arena:** waves of enemies.
 
-Steps 1 to 5 are built. Step 6 is currently a tracking test.
+Steps 1 to 5 are built. Step 6 is currently a training range: robots, powers and gear work, but there are no waves, health or winning yet.
 
-## Arena (proposal, not built)
+## Arena
 
-- **View:** the mirrored camera fills the screen, dimmed a little. Enemies start small in the distance and grow as they approach.
+- **View (built):** two panels side by side. The battlefield shows enemies coming down the road. The live, mirrored camera shows you in your hero's gear. Powers fly from your gear across to the battlefield.
 - **Lanes:** three ground lanes and an air layer. Lanes make "aim" forgiving, because hand tracking at two metres is not precise.
-- **Lose:** an enemy that reaches the front damages the shared health bar. **Win:** clear the last wave.
-- **Session length:** 5 waves of about 60 to 90 seconds, with 15 seconds of rest between them.
+- **Lose (not built):** an enemy that reaches the front damages the shared health bar. **Win:** clear the last wave.
+- **Session length (not built):** 5 waves of about 60 to 90 seconds, with 15 seconds of rest between them.
 
 ### Why rest matters
 

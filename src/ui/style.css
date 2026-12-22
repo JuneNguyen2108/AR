@@ -94,7 +94,7 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .powers dt { font-weight: 700; font-size: 1.1rem; padding-top: .75rem; }
 .powers dd { margin: 0; padding-bottom: .75rem; border-bottom: 1px solid var(--ink); }
 .powers dd span { color: #5d5142; }
-.detail .actions { margin-top: auto; }
+.detail .actions { margin-top: auto; position: sticky; bottom: 0; background: var(--paper); padding: .6rem 0; }
 
 /* Full-screen camera: read from two metres away, so everything is large */
 .full { position: relative; overflow: hidden; background: var(--ink); }
@@ -106,8 +106,39 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .spot-label { position: absolute; top: 1.4rem; translate: -50% 0; background: var(--who); border: var(--line); padding: .7rem 1.2rem; text-align: center; font-size: clamp(1.2rem, 2vw, 1.8rem); width: min(42vw, 32rem); line-height: 1.25; }
 .spot-label b, .spot-label span { display: block; }
 .countdown { position: absolute; inset: 0; display: grid; place-items: center; font-size: 34vh; color: #fff; -webkit-text-stroke: 6px var(--ink); paint-order: stroke; pointer-events: none; }
-.tag { position: absolute; left: 0; top: 0; display: flex; align-items: center; background: var(--who); border: var(--line); font-size: 1.4rem; white-space: nowrap; }
-.tag .art { width: 56px; height: 56px; } .tag b { padding: 0 .9rem; }
+.dim { filter: brightness(.78); }
+.stage-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.arena { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding: 1rem 1.4rem; gap: .9rem; min-height: 100vh; }
+.arena-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.views { --shape: 4 / 3; --tall: calc(100vh - 17rem); position: relative; display: grid; grid-template-columns: repeat(2, min(50% - .5rem, var(--tall) * var(--shape))); justify-content: center; align-content: center; gap: .4rem 1rem; }
+.n2 .views { --shape: 16 / 9; }
+.panel { position: relative; aspect-ratio: var(--shape); overflow: hidden; border: 3px solid var(--paper); min-width: 0; }
+.panel > svg, .panel > video { position: absolute; inset: 0; width: 100%; height: 100%; }
+.panel-name { color: var(--paper); font-weight: 700; font-size: 1.15rem; text-align: center; }
+.sight { position: absolute; left: -1.4rem; top: -1.4rem; width: 2.8rem; height: 2.8rem; border: 4px solid var(--who); border-radius: 50%; outline: 2px solid var(--ink); }
+.arena-top > div:first-child { background: var(--paper); border: var(--line); padding: .7rem 1.1rem; }
+.arena-top h1 { font-size: 1.3rem; }
+.score { font-size: 1.5rem; font-weight: 700; white-space: pre; }
+.arena-status { background: var(--ink); color: var(--paper); font-size: 1.5rem; font-weight: 700; padding: .7rem 1.2rem; }
+.arena-status:empty { display: none; }
+.huds { display: flex; gap: 1rem; }
+.hud { flex: 1; min-width: 0; background: var(--paper); border: var(--line); }
+.hud h2 { background: var(--who); border-bottom: var(--line); padding: .3rem .8rem; font-size: 1.1rem; }
+.hud ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+.hud li { --ready: 1; position: relative; padding: .3rem .8rem; line-height: 1.2; }
+.hud li + li { border-left: 1px solid var(--ink); }
+.hud li b { display: block; font-size: 1.15rem; }
+.hud li span { font-size: .95rem; }
+.hud li.waiting { background: linear-gradient(90deg, var(--paper-2) calc(var(--ready) * 100%), #cbbd9f 0); }
+.hud li.charging { background: var(--who); }
+.badge.soon { left: 0; right: auto; background: var(--paper); border: var(--line); border-width: 0 3px 3px 0; color: var(--ink); font-size: .85rem; }
+.card.later .art { filter: saturate(.35); }
+.versions { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+.versions button { padding: 0; display: flex; flex-direction: column; text-align: left; line-height: 1.2; overflow: hidden; }
+.versions .art { width: 100%; aspect-ratio: 4 / 3; border-bottom: var(--line); }
+.versions .sigil { width: 46%; }
+.versions b { padding: .45rem .5rem 0; font-size: .92rem; } .versions span:not(.sigil) { padding: 0 .5rem .45rem; font-size: .85rem; font-weight: 500; }
+.versions [aria-pressed=true] { background: var(--ink); color: var(--paper); }
 
 @media (max-width: 900px) {
   .split { grid-template: 48dvh auto / 1fr; } .panel { border-left: 0; border-top: var(--line); }

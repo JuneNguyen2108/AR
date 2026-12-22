@@ -18,9 +18,11 @@
     "@fontsource/archivo": "^5.3.1",
     "@fontsource/dela-gothic-one": "^5.3.1",
     "@mediapipe/tasks-vision": "^1.5.0",
-    "@vladmandic/human": "^3.3.6"
+    "@vladmandic/human": "^3.3.6",
+    "three": "^0.188.0"
   },
   "devDependencies": {
+    "@types/three": "^0.188.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.5",
     "vitest": "^5.1.2"

@@ -14,8 +14,8 @@
 **Sources:** [Marvel Database: Cyclops' Visor](https://marvel.fandom.com/wiki/Cyclops'_Visor)
 
 ## Magneto
-**Known for:** control of magnetism: moving and shaping metal, flight and shields. His helmet blocks telepathy.
-**AR gear:** open-face helmet (head), cape (shoulders), floating scrap around the hands.
+**Known for:** creating and controlling magnetic fields. His helmet was built to stop Charles Xavier's telepathy; without it, mental attacks have hurt him badly. The film version controls only metals that magnets attract.
+**AR gear:** floating iron crown (head), compass needle (behind the shoulders), scrap around the hands. Details in the [power sheet](power-sheets/magneto.md).
 
 | Move | Camera looks for | Effect |
 |---|---|---|
@@ -23,5 +23,5 @@
 | Crush | Reaching hand closes to a fist | Heavy damage to robots |
 | Magnetic lift | Both hands rise slowly | Metal enemies float |
 
-**Difficulty:** 1. Strong against robots and weak against living enemies, so give him scrap to throw at those.
-**Sources:** none checked for this entry yet; verify helmet and power details before designing.
+**Difficulty:** 2, because every move is a movement and not a still pose. Strong against robots and weak against living enemies, so give him scrap to throw at those.
+**Sources:** [Marvel: Magneto](https://www.marvel.com/characters/magneto-max-eisenhardt/in-comics), [Marvel: the helmet explained](https://www.marvel.com/articles/comics/magneto-helmet-significance-explained), [Wikipedia: comics](https://en.wikipedia.org/wiki/Magneto_(Marvel_Comics)), [Wikipedia: film version](https://en.wikipedia.org/wiki/Magneto_(film_character))
