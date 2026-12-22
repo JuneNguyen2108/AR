@@ -1,0 +1,44 @@
+# AR Hero Defense
+
+A local webcam game for one or two players. Stand back from the screen, pick a hero, and use real gestures to stop enemies coming at you. Personal project, not for sale.
+
+**Now (phase 1):** menus, camera choice, face registration, hero select, stand-back check and a tracking test.
+**Next:** AR gear, gesture powers, enemies. See the [roadmap](docs/03-roadmap.md).
+
+## Run it
+
+Needs Node 22 or newer, and Chrome or Edge.
+
+```bash
+npm install
+npm run setup   # copies and downloads the tracking models, about 90 MB, once per device
+npm run dev     # open the address it prints
+```
+
+After setup the game works without internet. Open `/?sim` to walk through everything with fake players and no camera.
+
+| Command | What it does |
+|---|---|
+| `npm test` | Unit tests |
+| `npm run typecheck` | Type check only |
+| `npm run build` | Type check and production build |
+
+## Your own hero pictures
+
+Cards use original symbols. To use your own pictures, put them in `user-cards/`, for example `user-cards/iron-man.jpg`. See [user-cards/README.md](user-cards/README.md).
+
+## Privacy
+
+This repo is public, so git ignores `user-cards/` pictures, videos and models. Face data lives in the browser tab's memory and is gone when the tab closes. Nothing is uploaded.
+
+## Docs
+
+| | |
+|---|---|
+| [Game design](docs/01-game-design.md) | Rules, flow, enemies, balance |
+| [Architecture](docs/02-architecture.md) | Code layout and how to extend it |
+| [Roadmap](docs/03-roadmap.md) | Phases and what "done" means |
+| [Tracking research](docs/research/01-tracking.md) | Camera tracking choices and measurements |
+| [Face identity research](docs/research/02-face-identity.md) | Telling two players apart |
+| [Gear and effects research](docs/research/03-gear-and-effects.md) | Attaching equipment, drawing powers |
+| [Character library](docs/characters/README.md) | All 19 heroes, plus enemies |

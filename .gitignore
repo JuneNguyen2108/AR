@@ -1,0 +1,16 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+.env*
+# Downloaded by `npm run setup`
+public/models/
+public/wasm/
+# Personal: this repo is public. Never commit faces, recordings or third-party images.
+user-cards/*
+!user-cards/README.md
+*.mp4
+*.mov
+*.webm
+.playwright-mcp/
+.vscode/

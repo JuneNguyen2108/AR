@@ -1,0 +1,60 @@
+# Architecture
+
+TypeScript and Vite, with no UI framework. Screens are plain functions, and all tracking runs in the browser.
+
+```
+src/
+  main.ts            Starts the app and switches screens
+  core/
+    session.ts       Players, chosen heroes, and which screen may open
+    ready-check.ts   Rules for the stand-back spots
+  data/characters.ts The roster: the one source for names, powers and gear
+  vision/
+    types.ts         The Vision interface everything else depends on
+    camera-vision.ts Real camera and models
+    sim-vision.ts    Fake players for /?sim
+    face-metrics.ts  Landmarks to head turn and tilt; camera to screen mapping
+    enrolment.ts     The seven registration poses
+    identity.ts      Face matching
+    player-tracker.ts Follows each player between matches
+  screens/           One file per screen
+  ui/                Styles, card art, original symbols, small DOM helpers
+scripts/             Model setup, test launcher
+tests/               Unit tests for all rules that need no camera
+user-cards/          Your own pictures (ignored by git)
+```
+
+## Rules worth keeping
+
+- **Screens only talk to `Vision`.** That is why the simulator can run the whole game.
+- **Coordinates from tracking are fractions of the unmirrored camera frame.** Mirroring happens once, in `coverMap`.
+- **Logic stays free of the DOM** where possible, so it can be tested.
+- **Every screen returns `dispose()`** and stops its loop there.
+- `guard()` sends players back to the first unfinished stage, so no screen opens half-prepared.
+
+## Following two players
+
+1. Each frame, `CameraVision.faces()` returns the faces.
+2. `PlayerTracker` assigns them to players by nearest movement. This is cheap.
+3. About once a second, one face is matched against the registered faces, and corrects the tracker if needed.
+4. A player unseen for one second is dropped until a face match finds them again.
+
+## Adding a hero
+
+1. Add an entry in `src/data/characters.ts`.
+2. Add a symbol in `src/ui/sigils.ts`.
+3. Add research in `docs/characters/`.
+4. Update the count in `tests/game.test.ts`, then run `npm test`.
+
+## Planned for the powers phase
+
+```
+src/game/
+  loop.ts        Fixed-step update, separate from drawing
+  enemies.ts     Enemy types, lanes, waves
+  powers/        One file per hero: gestures in, effects out
+  gear/          Attachments drawn at head, hand, forearm and shoulder anchors
+  render.ts      three.js scene above the camera image
+```
+
+Tracking currently runs on the main thread. If hands and body tracking push frame time too high, move `CameraVision` into a Web Worker; the `Vision` interface is the seam for that.
