@@ -42,7 +42,7 @@ export function ready({ go, session, vision }: Context) {
   }
 
   vision.direct?.('stand', players.length);
-  void vision.open(video, session.cameraId).catch(() => go('camera'));
+  void vision.open(video, session.cameraId).catch(() => { if (alive) go('camera'); });
   const stop = loop((now) => {
     const seen = vision.faces().map((face) => {
       const s = faceOnScreen(face, video);

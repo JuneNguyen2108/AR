@@ -17,8 +17,7 @@ export function camera({ go, session, vision }: Context) {
     warmed = false;
     status.textContent = 'Starting camera…';
     try {
-      await vision.open(video, session.cameraId);
-      if (!alive) return;
+      if (!(await vision.open(video, session.cameraId)) || !alive) return;
       const cams = await listCameras();
       const active = (video.srcObject as MediaStream).getVideoTracks()[0]?.getSettings().deviceId;
       picker.replaceChildren(...cams.map((c, i) =>

@@ -23,7 +23,7 @@ export function arena({ go, session, vision }: Context) {
   const status = h('p', { role: 'status' });
 
   vision.direct?.('stand', players.length);
-  void vision.open(video, session.cameraId).catch(() => go('camera'));
+  void vision.open(video, session.cameraId).catch(() => { if (alive) go('camera'); });
   const stop = loop((now) => {
     const faces = vision.faces();
     const tracked = tracker.update(faces, now);

@@ -10,8 +10,11 @@ export interface FaceObs {
 export type Embedding = number[];
 
 export interface Vision {
-  /** Opens the camera into `video`. Pass undefined for the default camera. */
-  open(video: HTMLVideoElement, deviceId?: string): Promise<void>;
+  /**
+   * Opens the camera into `video`. Pass undefined for the default camera.
+   * Resolves false if `close` or a newer `open` happened while waiting; the caller should then do nothing.
+   */
+  open(video: HTMLVideoElement, deviceId?: string): Promise<boolean>;
   /** Loads tracking models. Safe to call repeatedly. */
   load(): Promise<void>;
   /** Every face in the current frame, largest first. */

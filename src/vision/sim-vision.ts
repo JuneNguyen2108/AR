@@ -13,6 +13,7 @@ export class SimVision implements Vision {
     this.draw();
     video.srcObject = this.canvas.captureStream(20);
     await video.play();
+    return true;
   }
   async load() {}
   close() { clearInterval(this.timer); }

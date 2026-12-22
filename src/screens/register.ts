@@ -63,7 +63,7 @@ export function register({ go, session, vision }: Context) {
   }
 
   render();
-  void vision.open(video, session.cameraId).catch(() => go('camera'));
+  void vision.open(video, session.cameraId).catch(() => { if (alive) go('camera'); });
   const stop = loop((now) => {
     if (busy || waiting) return;
     const faces = vision.faces();

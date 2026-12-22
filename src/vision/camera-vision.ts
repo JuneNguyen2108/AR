@@ -17,6 +17,8 @@ const ZOOM = 1.9;
 export class CameraVision implements Vision {
   private video: HTMLVideoElement | null = null;
   private stream: MediaStream | null = null;
+  /** Changes on every open and close, so a late camera permission can tell it is no longer wanted. */
+  private session = 0;
   private landmarker: FaceLandmarker | null = null;
   private human: Human | null = null;
   private loading: Promise<void> | null = null;
@@ -31,14 +33,21 @@ export class CameraVision implements Vision {
   private embedCanvas = square();
 
   async open(video: HTMLVideoElement, deviceId?: string) {
+    let session = ++this.session;
     const live = this.stream?.getVideoTracks()[0];
     const same = live?.readyState === 'live' && (!deviceId || live.getSettings().deviceId === deviceId);
     if (!same) {
       this.close();
-      this.stream = await navigator.mediaDevices.getUserMedia({
+      session = this.session;
+      const stream = await navigator.mediaDevices.getUserMedia({
         audio: false,
         video: { width: { ideal: 1280 }, height: { ideal: 720 }, ...(deviceId && { deviceId: { exact: deviceId } }) },
       });
+      if (session !== this.session) {
+        stream.getTracks().forEach((t) => t.stop());
+        return false;
+      }
+      this.stream = stream;
     }
     this.video = video;
     this.lastTime = -1;
@@ -46,6 +55,7 @@ export class CameraVision implements Vision {
     this.nextScan = 0;
     video.srcObject = this.stream;
     await video.play();
+    return session === this.session;
   }
 
   load() {
@@ -149,6 +159,7 @@ export class CameraVision implements Vision {
   }
 
   close() {
+    this.session++;
     this.stream?.getTracks().forEach((t) => t.stop());
     this.stream = null;
     this.video = null;
