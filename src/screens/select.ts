@@ -38,7 +38,7 @@ export function select({ go, session, vision }: Context) {
   }
 
   function undo() {
-    if (turn === 0) return go('register');
+    if (turn === 0) return go(session.skipFaces ? 'camera' : 'register');
     players[--turn]!.characterId = null;
     render();
   }

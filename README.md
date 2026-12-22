@@ -17,6 +17,10 @@ npm run dev     # open the address it prints
 
 After setup the game works without internet. Open `/?sim` to walk through everything with fake players and no camera.
 
+## Face registration is optional for now
+
+On the camera screen, **Choose heroes** skips face registration and the stand-back check. With two players, player 1 stands on the left and player 2 on the right. **Register faces first** still runs the full flow, which keeps players apart even when they swap places.
+
 ## Keys in the training range
 
 | Key | What it does |

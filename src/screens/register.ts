@@ -8,6 +8,7 @@ const SKIP_AFTER = 8000;
 
 export function register({ go, session, vision }: Context) {
   const { players } = session;
+  session.skipFaces = false;
   players.forEach((p) => { p.faceprints = []; });
   let index = 0, enrol = new Enrolment(), busy = false, alive = true, waiting = true, stepStart = 0;
 

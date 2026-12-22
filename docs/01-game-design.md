@@ -15,6 +15,8 @@ One or two players, same room, same camera. In two-player mode you share one hea
 5. **Stand back:** each player puts their face in their outline. The game checks it is the right person, then counts down 3-2-1.
 6. **Arena:** waves of enemies.
 
+While testing, steps 3 and 5 can be skipped from the camera screen.
+
 Steps 1 to 5 are built. Step 6 is currently a training range: robots, powers and gear work, but there are no waves, health or winning yet.
 
 ## Arena

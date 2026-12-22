@@ -6,12 +6,13 @@ export function camera({ go, session, vision }: Context) {
   const video = h('video', { class: 'mirror', muted: true, playsinline: true });
   const status = h('p', { class: 'status', role: 'status' });
   const picker = h('select', { id: 'cam', onchange: () => { session.cameraId = picker.value; void open(); } });
-  const next = h('button', { class: 'primary', disabled: true, onclick: () => go('register') }, 'Register faces');
+  const next = h('button', { class: 'primary', disabled: true, onclick: () => { session.skipFaces = true; go('select'); } }, 'Choose heroes');
+  const faceScan = h('button', { disabled: true, onclick: () => go('register') }, 'Register faces first');
   const retry = h('button', { hidden: true, onclick: () => void open() }, 'Try again');
   let alive = true, loaded = false, warmed = false;
 
   async function open() {
-    next.disabled = true;
+    next.disabled = faceScan.disabled = true;
     loaded = false;
     retry.hidden = true;
     warmed = false;
@@ -35,6 +36,7 @@ export function camera({ go, session, vision }: Context) {
       await vision.load();
       if (!alive) return;
       loaded = true;
+      next.disabled = false;
     } catch (e) {
       console.error(e);
       status.textContent = 'Face tracking did not load. Run "npm run setup" in the project folder, then try again.';
@@ -49,7 +51,7 @@ export function camera({ go, session, vision }: Context) {
     const faces = vision.faces();
     if (faces[0] && !warmed) {
       warmed = true;
-      void vision.embed(faces[0]).catch(console.error).finally(() => { next.disabled = false; });
+      void vision.embed(faces[0]).catch(console.error).finally(() => { faceScan.disabled = false; });
     }
     const text = !faces.length ? 'Looking for a face. Step in front of the camera.'
       : `Ready. ${faces.length === 1 ? '1 face' : '2 faces'} in view.`;
@@ -67,7 +69,8 @@ export function camera({ go, session, vision }: Context) {
           h('li', {}, 'Face a light. Avoid a bright window behind you.'),
           h('li', {}, 'Clear about 2 metres of space to step back.')),
         status,
-        h('div', { class: 'actions' }, h('button', { onclick: () => go('title') }, 'Back'), retry, next))),
+        session.players.length > 1 && h('p', { class: 'small' }, 'Without registered faces, player 1 stands on the left and player 2 on the right.'),
+        h('div', { class: 'actions' }, h('button', { onclick: () => go('title') }, 'Back'), retry, faceScan, next))),
     dispose: () => { alive = false; stop(); },
   };
 }

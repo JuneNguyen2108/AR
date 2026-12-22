@@ -6,7 +6,7 @@ import { battlefield } from '../ui/battlefield';
 import { h, loop } from '../ui/dom';
 import { faceOnScreen } from '../ui/overlay';
 import { identify } from '../vision/identity';
-import { PlayerTracker } from '../vision/player-tracker';
+import { PlayerTracker, assignBySide } from '../vision/player-tracker';
 import type { Body } from '../vision/types';
 
 const RECHECK_MS = 1000;
@@ -66,7 +66,12 @@ export function arena({ go, session, vision }: Context) {
   const stop = loop((now) => {
     stage.resize(video, field);
     const faces = vision.faces();
-    const tracked = tracker.update(faces, now);
+    let tracked = tracker.update(faces, now);
+    if (session.skipFaces && tracked.includes(null)) {
+      const found = assignBySide(faces, tracked);
+      found.forEach(([i, face]) => tracker.confirm(i, face, now));
+      if (found.length) tracked = tracker.update(faces, now);
+    }
     const bodies = armed ? vision.bodies(tracked, wantHands) : [];
     const aspect = (video.videoWidth || 1280) / (video.videoHeight || 720);
     const all: Signals[] = [];
@@ -98,7 +103,7 @@ export function arena({ go, session, vision }: Context) {
     }
     const face = faces[turn % (faces.length || 1)];
     // With one player and one face there is nobody to confuse them with, so skip the cost.
-    if (busy || !face || now < nextCheck || (players.length === 1 && !missing.length)) return;
+    if (session.skipFaces || busy || !face || now < nextCheck || (players.length === 1 && !missing.length)) return;
     busy = true;
     void vision.embed(face).then((print) => {
       const who = print && identify(print, prints);

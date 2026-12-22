@@ -28,6 +28,13 @@ describe('guard', () => {
     players.forEach((p) => { p.characterId = 'thor'; });
     expect(guard('arena', { players })).toBe('arena');
   });
+  it('skips every face step when faces are not registered', () => {
+    const players = newPlayers(2), s = { players, skipFaces: true };
+    expect(guard('select', s)).toBe('select');
+    expect(guard('ready', s)).toBe('select');
+    players.forEach((p) => { p.characterId = 'cyclops'; });
+    expect(guard('ready', s)).toBe('arena');
+  });
 });
 
 describe('spotState', () => {

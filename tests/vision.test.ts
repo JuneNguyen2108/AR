@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { Enrolment, STEPS, satisfies } from '../src/vision/enrolment';
 import { coverMap, faceFromLandmarks } from '../src/vision/face-metrics';
 import { identify } from '../src/vision/identity';
-import { PlayerTracker } from '../src/vision/player-tracker';
+import { PlayerTracker, assignBySide } from '../src/vision/player-tracker';
 import { faceAt } from '../src/vision/sim-poses';
 import type { FaceObs } from '../src/vision/types';
 
@@ -114,4 +114,16 @@ describe('PlayerTracker', () => {
     expect(a).toBeNull();
     expect(b).not.toBeNull();
   });
+});
+
+describe('assignBySide', () => {
+  const screenLeft = face({ x: 0.75 }), screenRight = face({ x: 0.25 });
+  it('puts player 1 on the left of the mirrored picture', () =>
+    expect(assignBySide([screenRight, screenLeft], [null, null])).toEqual([[0, screenLeft], [1, screenRight]]));
+  it('uses the side of the picture when only one of two players is visible', () =>
+    expect(assignBySide([screenRight], [null, null])).toEqual([[1, screenRight]]));
+  it('gives a returning player the free face, wherever they stand', () =>
+    expect(assignBySide([screenRight, screenLeft], [screenRight, null])).toEqual([[1, screenLeft]]));
+  it('accepts any position for a single player', () =>
+    expect(assignBySide([screenRight], [null])).toEqual([[0, screenRight]]));
 });
